@@ -1,0 +1,38 @@
+{
+  // POC Go HTTP server. devcontainers/go ships the Go toolchain prebuilt in the image,
+  // so no separate "go" feature is needed on top of it.
+  "name": "devcontainer-templates",
+  "image": "mcr.microsoft.com/devcontainers/go:1-trixie",
+
+  "features": {
+    // Brings in curl, ssh, make and a sane shell.
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    // See the claude-code-dev example for why Node must precede claude-code.
+    "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {},
+    "ghcr.io/mmunier/devcontainer-features/claude-code-persist-login:1": {}
+  },
+
+  "overrideFeatureInstallOrder": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/node",
+    "ghcr.io/anthropics/devcontainer-features/claude-code"
+  ],
+
+  // jq is not a devcontainer feature but scripts commonly shell out to it.
+  // DEBIAN_FRONTEND keeps apt quiet during the image build.
+  "onCreateCommand": "sudo DEBIAN_FRONTEND=noninteractive apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends jq && sudo rm -rf /var/lib/apt/lists/*",
+
+  // Exposed for the POC HTTP server; adjust or add ports as the project needs.
+  "forwardPorts": [8080],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go"
+      ]
+    }
+  },
+
+  "remoteUser": "vscode"
+}
