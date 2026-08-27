@@ -1,0 +1,25 @@
+{
+  "id": "claude-code-base",
+  "version": "1.0.0",
+  "name": "Claude Code base devcontainer",
+  "description": "Common-utils + Node + Claude Code (with persisted login) on a configurable base image, plus the devcontainer.env.example convention for local secrets.",
+  "options": {
+    "projectName": {
+      "type": "string",
+      "default": "my-project",
+      "description": "Value used for devcontainer.json's top-level \"name\"."
+    },
+    "baseImage": {
+      "type": "string",
+      "default": "mcr.microsoft.com/devcontainers/base:trixie",
+      "proposals": [
+        "mcr.microsoft.com/devcontainers/base:trixie",
+        "mcr.microsoft.com/devcontainers/go:1-trixie",
+        "mcr.microsoft.com/devcontainers/python:1-trixie",
+        "mcr.microsoft.com/devcontainers/typescript-node:1",
+        "mcr.microsoft.com/devcontainers/rust:1-trixie"
+      ],
+      "description": "Base devcontainer image. Pick a language-specific one up front if you already know the stack, otherwise leave the plain base image."
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  // Pick baseImage up front if you already know the language (go, python,
+  // typescript-node, rust, ...); otherwise the plain base image is fine and
+  // the agent working inside can add tooling as it goes.
+  //
+  // Need more tooling? Official feature index: https://containers.dev/features
+  // Other custom features (beyond claude-code-persist-login below):
+  // https://github.com/mmunier/devcontainer-features
+  "name": "${templateOption:projectName}",
+  "image": "${templateOption:baseImage}",
+
+  "features": {
+    // Brings in curl, ssh, make and a sane shell.
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    // node must be installed before claude-code (npm-based install) -- see overrideFeatureInstallOrder below.
+    "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {},
+    "ghcr.io/mmunier/devcontainer-features/claude-code-persist-login:1": {}
+  },
+
+  "overrideFeatureInstallOrder": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/node",
+    "ghcr.io/anthropics/devcontainer-features/claude-code"
+  ],
+
+  // Fetch the environment from devcontainer.env
+  "runArgs": ["--env-file", ".devcontainer/devcontainer.env"],
+  "remoteUser": "vscode"
+}
