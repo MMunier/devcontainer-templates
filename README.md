@@ -1,7 +1,8 @@
 # devcontainer-templates
 
 Reusable [Dev Container Templates](https://containers.dev/implementors/templates/),
-sibling to [devcontainer-features](https://github.com/mmunier/devcontainer-features).
+published to `ghcr.io/mmunier/devcontainer-templates`, sibling to
+[devcontainer-features](https://github.com/mmunier/devcontainer-features).
 Each template under `templates/` is self-contained and published
 independently -- this isn't limited to a single template.
 
@@ -30,17 +31,18 @@ file.
 - **`.devcontainer/`** (repo root) -- this repo's *own* dev environment (a Go
   POC example), unrelated to the reusable template above.
 
-## Using it today: `scripts/apply.sh`
+## Using it locally: `scripts/apply.sh`
 
 `devcontainer templates apply` only resolves templates from a real,
 network-reachable OCI registry over HTTPS -- confirmed by reading the CLI's
 source (`containerCollectionsOCI.ts`): every fetch is a hardcoded
 `https://<registry>/v2/...` request, with no fallback for a local filesystem
 path, a local OCI layout, or an already-pulled Docker image, and no local
-cache short-circuit. So there's no way to apply this template locally
-without publishing it somewhere first.
+cache short-circuit. So even though this template is published (see below),
+applying it always means a real round-trip to `ghcr.io` and requires the
+`devcontainer` CLI to be installed.
 
-Until this is published, use the script instead:
+For a quick local scaffold with zero dependencies, use the script instead:
 
 ```
 ./scripts/apply.sh <target-dir> [--name NAME] [--image IMAGE]
@@ -61,19 +63,21 @@ cp <target-dir>/.devcontainer/devcontainer.env.example <target-dir>/.devcontaine
 and add `devcontainer.env` to that project's `.gitignore`. It's loaded
 automatically via `runArgs` in the template's `devcontainer.json`.
 
-## Using it once published: the real Template
+## Using the published Template
 
-After `templates/claude-code-base` has been published to `ghcr.io` (see
-below), it works with the official tooling directly, e.g.:
+`claude-code-base` is published at
+`ghcr.io/mmunier/devcontainer-templates/claude-code-base`. Apply it with the
+official tooling directly, e.g.:
 
 ```
 devcontainer templates apply \
   -w <target-dir> \
-  -t ghcr.io/<owner>/<repo>/claude-code-base:<version> \
+  -t ghcr.io/mmunier/devcontainer-templates/claude-code-base:1.0.0 \
   -a '{"projectName":"my-app","baseImage":"mcr.microsoft.com/devcontainers/rust:1-trixie"}'
 ```
 
-or through VS Code's "Add Dev Container Configuration" picker.
+or through VS Code's "Add Dev Container Configuration" picker (search for
+`mmunier/devcontainer-templates`).
 
 ## Publishing
 
@@ -83,6 +87,6 @@ or through VS Code's "Add Dev Container Configuration" picker.
 3. Run the **Publish devcontainer templates** workflow manually from the
    Actions tab.
 
-The workflow publishes to `ghcr.io/<owner>/<repo>/claude-code-base` and
-commits the auto-generated `templates/claude-code-base/README.md` back to
-`main`.
+The workflow publishes to
+`ghcr.io/mmunier/devcontainer-templates/claude-code-base` and commits the
+auto-generated `templates/claude-code-base/README.md` back to `main`.
